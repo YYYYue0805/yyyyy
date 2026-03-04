@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 贪吃蛇游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 头部信息 -->
+        <header class="header">
+            <h1 class="title">
+                <span class="title-icon">🐍</span>
+                <span class="title-text">贪吃蛇</span>
+            </h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">分数</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">最高分</span>
+                    <span class="stat-value" id="highScore">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">长度</span>
+                    <span class="stat-value" id="length">3</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 游戏画布 -->
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+            <!-- 游戏覆盖层 -->
+            <div class="overlay" id="overlay">
+                <div class="overlay-content">
+                    <div class="overlay-icon" id="overlayIcon">🐍</div>
+                    <h2 class="overlay-title" id="overlayTitle">贪吃蛇</h2>
+                    <p class="overlay-text" id="overlayText">按开始键开始游戏</p>
+                    <button class="btn btn-primary" id="startBtn">
+                        <span class="btn-icon">▶</span>
+                        开始游戏
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="controls">
+            <button class="btn btn-secondary" id="pauseBtn" disabled>
+                <span class="btn-icon">⏸</span>
+                暂停
+            </button>
+            <button class="btn btn-secondary" id="resetBtn">
+                <span class="btn-icon">🔄</span>
+                重置
+            </button>
+        </div>
+
+        <!-- 难度选择 -->
+        <div class="difficulty">
+            <span class="difficulty-label">难度:</span>
+            <button class="difficulty-btn active" data-difficulty="easy">简单</button>
+            <button class="difficulty-btn" data-difficulty="normal">普通</button>
+            <button class="difficulty-btn" data-difficulty="hard">困难</button>
+        </div>
+
+        <!-- 操作提示 -->
+        <div class="instructions">
+            <p class="instructions-title">🎮 操作说明</p>
+            <div class="instructions-grid">
+                <div class="instruction-item">
+                    <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+                    <span>方向键移动</span>
+                </div>
+                <div class="instruction-item">
+                    <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+                    <span>WASD 移动</span>
+                </div>
+                <div class="instruction-item">
+                    <kbd>空格</kbd>
+                    <span>暂停/继续</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端虚拟按键 -->
+        <div class="mobile-controls">
+            <button class="d-pad-btn" data-direction="up">▲</button>
+            <button class="d-pad-btn" data-direction="left">◀</button>
+            <button class="d-pad-btn" data-direction="down">▼</button>
+            <button class="d-pad-btn" data-direction="right">▶</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>
